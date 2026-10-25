@@ -134,7 +134,7 @@ Luồng: form → xác thực → transaction tạo lead/job → báo thành cô
 - `generate_lead` chỉ phát sau phản hồi xác nhận đã commit lead mới. Bấm lặp hoặc nhận lại kết quả cùng submission token không phát lại chuyển đổi.
 - Sau lead mới, popup xác nhận mở trên trang hiện tại và `history.pushState` đặt URL `/dang-ky-thanh-cong`; không tải lại trang. Đường dẫn này trả 200 khi mở trực tiếp, dùng canonical trang Bike và `noindex,follow`; đóng popup khôi phục URL nguồn.
 - Chỉ gửi metadata cần thiết như trang/loại hình/vị trí form. Không đưa tên, điện thoại, Zalo, CCCD vào analytics, URL, UTM hoặc dataLayer.
-- Giữ nguồn quảng cáo qua thao tác chuyển giữa các trang bằng cơ chế phù hợp; không lưu dữ liệu nhạy cảm cùng dữ liệu attribution. Chính sách lưu trữ/đồng ý phải khớp triển khai thực tế.
+- Giữ nguồn quảng cáo qua thao tác chuyển giữa các trang bằng `sessionStorage`; không lưu dữ liệu nhạy cảm cùng dữ liệu attribution. URL landing đầu tiên có `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `gad_source` hoặc `gad_campaignid` được dùng làm `source_url`, còn `source_page` vẫn ghi trang thực tế nơi gửi form. `click_id` nhận lần lượt `gclid`, `gbraid`, `wbraid` hoặc `fbclid`. Chính sách lưu trữ/đồng ý phải khớp triển khai thực tế.
 
 ## 8. cPanel, Git và vận hành
 

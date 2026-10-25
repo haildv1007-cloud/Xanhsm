@@ -212,6 +212,21 @@ document.querySelectorAll('[data-open-registration]').forEach((trigger) => {
 const attributionNames = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const attribution = {};
 const currentParameters = new URLSearchParams(window.location.search);
+const campaignParameterNames = [
+    ...attributionNames,
+    'gclid',
+    'gbraid',
+    'wbraid',
+    'fbclid',
+    'gad_source',
+    'gad_campaignid',
+];
+const hasIncomingAttribution = campaignParameterNames.some((name) => currentParameters.has(name));
+
+if (hasIncomingAttribution) {
+    try { sessionStorage.setItem('xanhsm_landing_url', window.location.href.slice(0, 2048)); } catch { /* Use current URL below. */ }
+}
+
 attributionNames.forEach((name) => {
     const incoming = currentParameters.get(name);
     if (incoming) {
@@ -221,7 +236,11 @@ attributionNames.forEach((name) => {
         try { attribution[name] = sessionStorage.getItem(`xanhsm_${name}`) || ''; } catch { attribution[name] = ''; }
     }
 });
-const incomingClickId = currentParameters.get('gclid') || currentParameters.get('fbclid') || '';
+const incomingClickId = currentParameters.get('gclid')
+    || currentParameters.get('gbraid')
+    || currentParameters.get('wbraid')
+    || currentParameters.get('fbclid')
+    || '';
 if (incomingClickId) {
     attribution.click_id = incomingClickId.slice(0, 255);
     try { sessionStorage.setItem('xanhsm_click_id', attribution.click_id); } catch { /* Attribution remains in memory. */ }
@@ -231,7 +250,11 @@ if (incomingClickId) {
 
 registrationForms.forEach((form) => {
     const sourceUrl = form.elements.namedItem('source_url');
-    if (sourceUrl) sourceUrl.value = window.location.href.slice(0, 2048);
+    if (sourceUrl) {
+        let landingUrl = '';
+        try { landingUrl = sessionStorage.getItem('xanhsm_landing_url') || ''; } catch { /* Use current URL. */ }
+        sourceUrl.value = (landingUrl || window.location.href).slice(0, 2048);
+    }
     Object.entries(attribution).forEach(([name, value]) => {
         const field = form.elements.namedItem(name);
         if (field) field.value = value;
