@@ -19,4 +19,5 @@ return [
     ],
     'gtm_id' => (string) env('GTM_ID', ''),
     'success_path' => '/dang-ky-thanh-cong',
+    'success_zalo_group_url' => trim((string) env('SUCCESS_ZALO_GROUP_URL', '')),
 ];

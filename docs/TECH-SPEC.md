@@ -65,6 +65,7 @@ TELEGRAM_ENABLED=true
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 GTM_ID=
+SUCCESS_ZALO_GROUP_URL=
 ```
 
 - `.env.example` chỉ có tên biến/giá trị mẫu không nhạy cảm. `.env` thật không vào Git và không bị ghi đè khi deploy.
@@ -349,3 +350,8 @@ Chỉ đổi thành “Hoàn tất” khi đáp ứng đầu ra và điều ki�
 ### Thứ tự hình thức tham gia — 22/10/2026
 
 - Danh sách “Hình thức tham gia” trong form chung và ba thẻ “Lựa chọn phù hợp” trên Bike hiển thị theo thứ tự RTO → Chạy xe công ty → Platform. Giá trị gửi backend (`rto`, `company`, `platform`) giữ nguyên.
+
+### CTA nhóm Zalo sau đăng ký — 07/12/2026
+
+- Popup thành công mời tài xế tham gia nhóm Zalo để xem quy trình, giấy tờ cần chuẩn bị và nhận hướng dẫn nhanh. CTA có icon Zalo, mở tab mới an toàn và phát event `join_zalo_group` không chứa dữ liệu cá nhân.
+- URL nhóm lấy từ `SUCCESS_ZALO_GROUP_URL` trong `.env`. Chỉ URL HTTPS hợp lệ mới được xuất ra HTML; khi chưa cấu hình, popup giữ nút đóng “Đã hiểu”.

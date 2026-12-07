@@ -18,6 +18,8 @@ Backend form và hàng đợi Telegram đã được triển khai. Form chỉ ho
 
 Đặt `APP_URL` bằng domain HTTPS production để canonical, Open Graph, robots và sitemap dùng URL chính xác. Đặt `GTM_ID` nếu muốn bật Google Tag Manager; để trống thì website không tải GTM.
 
+Đặt `SUCCESS_ZALO_GROUP_URL` bằng liên kết HTTPS của nhóm Zalo để popup đăng ký thành công hiển thị nút “Nhận tư vấn & hướng dẫn nhanh”. Khi để trống, popup dùng nút đóng thông thường và không tạo liên kết hỏng.
+
 Sau khi lưu một hồ sơ mới, website mở popup xác nhận và đặt URL `/dang-ky-thanh-cong` bằng History API để cấu hình chuyển đổi mà không chuyển trang. Đóng popup khôi phục URL nguồn. Đường dẫn thành công được đặt `noindex` và không xuất hiện trong sitemap.
 
 ## Cấu hình database và Telegram

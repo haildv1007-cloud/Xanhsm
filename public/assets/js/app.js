@@ -623,6 +623,7 @@ supportToggle?.addEventListener('click', () => {
 
 supportWidget?.querySelector('a[href^="tel:"]')?.addEventListener('click', () => trackEvent('click_call'));
 supportWidget?.querySelector('a[target="_blank"]')?.addEventListener('click', () => trackEvent('click_zalo'));
+document.querySelector('[data-join-zalo-group]')?.addEventListener('click', () => trackEvent('join_zalo_group'));
 
 const carousel = document.querySelector('[data-carousel]');
 const track = carousel?.querySelector('[data-carousel-track]');

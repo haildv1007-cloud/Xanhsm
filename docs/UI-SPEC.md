@@ -88,7 +88,7 @@ Thứ tự hiển thị loại hình trong form và ba thẻ “Lựa chọn ph�
 Trang hiện tại chỉ chọn sẵn giá trị khi có ánh xạ rõ ràng; không suy đoán RTO luôn là Bike. Tổ hợp khu vực/phương tiện/loại hình hợp lệ phải được cấu hình và kiểm tra ở server.
 
 - Có trạng thái đang gửi, lỗi từng trường và thành công; lỗi không xóa dữ liệu đã nhập.
-- Khi server xác nhận lưu hồ sơ mới, đóng form và mở popup “Đã gửi thông tin tư vấn”; nhân viên sẽ liên hệ trong thời gian sớm nhất. Popup hiển thị mã hồ sơ khi có.
+- Khi server xác nhận lưu hồ sơ mới, đóng form và mở popup “Đã gửi thông tin tư vấn”. Popup mời tài xế chủ động tham gia nhóm Zalo để xem quy trình, giấy tờ cần chuẩn bị và nhận hỗ trợ nhanh; CTA có icon Zalo và nhãn “Nhận tư vấn & hướng dẫn nhanh”, mở liên kết nhóm ở tab mới. URL nhóm lấy từ cấu hình `SUCCESS_ZALO_GROUP_URL`; khi chưa cấu hình, giao diện dùng nút đóng an toàn. Popup hiển thị mã hồ sơ khi có.
 - Trong lúc popup thành công mở, History API đổi URL thành `/dang-ky-thanh-cong` mà không tải lại hoặc chuyển khách sang trang khác. Đóng popup khôi phục URL trước đó; mở trực tiếp đường dẫn này vẫn hiển thị popup và được đặt `noindex`.
 - Phản hồi submission trùng vẫn cho người dùng biết hồ sơ đã được tiếp nhận nhưng không tạo URL/event chuyển đổi mới.
 - Có dòng đồng ý liên hệ và liên kết chính sách bảo mật, trình bày gọn.
