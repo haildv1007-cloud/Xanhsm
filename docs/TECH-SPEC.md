@@ -356,7 +356,7 @@ Chỉ đổi thành “Hoàn tất” khi đáp ứng đầu ra và điều ki�
 
 ### CTA nhóm Zalo sau đăng ký — 07/12/2026
 
-- Popup thành công mời tài xế kết nối Zalo cá nhân để xem quy trình, giấy tờ cần chuẩn bị và nhận hướng dẫn nhanh. CTA có icon Zalo dạng SVG, mở tab mới an toàn và phát event `connect_zalo` không chứa dữ liệu cá nhân.
+- Popup thành công mời tài xế kết nối Zalo cá nhân để xem quy trình, giấy tờ cần chuẩn bị và nhận hướng dẫn nhanh. CTA dùng logo Zalo SVG chuẩn (nguồn zalo.me/VNG được lưu trên Wikimedia Commons), mở tab mới an toàn và phát event `connect_zalo` không chứa dữ liệu cá nhân.
 - URL lấy từ cấu hình Zalo trong `.env`. Chỉ URL HTTPS hợp lệ mới được xuất ra HTML; khi chưa cấu hình đúng liên kết, CTA được ẩn và người dùng đóng popup bằng nút ×. Popup không hiển thị nút “Đã hiểu”.
 
 ### Phân tuyến Zalo theo hình thức — 08/12/2026

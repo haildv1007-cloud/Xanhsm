@@ -38,11 +38,7 @@ $hasAnyZaloUrl = $hasZaloGroupUrl || $hasZaloPlatformUrl;
                 data-platform-url="<?= $hasZaloPlatformUrl ? e($zaloPlatformUrl) : '' ?>"
                 data-close-modal
             >
-                <svg class="success-modal__zalo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                    <rect width="32" height="32" rx="8" fill="#0877E8"/>
-                    <path d="M7 7.5h18a3 3 0 0 1 3 3v8.8a3 3 0 0 1-3 3H15.5l-5.4 3.3.9-3.3H7a3 3 0 0 1-3-3v-8.8a3 3 0 0 1 3-3Z" fill="#fff"/>
-                    <text x="16" y="17.9" text-anchor="middle" fill="#0877E8" font-size="7.3" font-weight="800" font-family="Arial, sans-serif">Zalo</text>
-                </svg>
+                <img class="success-modal__zalo-icon" src="/assets/images/zalo-logo.svg" alt="" width="32" height="32">
                 <span>Kết nối Zalo &amp; nhận hướng dẫn nhanh</span>
             </a>
         <?php endif; ?>
