@@ -2530,19 +2530,14 @@ select:focus-visible {
     font-weight: 700;
 }
 .success-modal__zalo-icon {
-    display: inline-flex;
+    display: block;
     width: 2rem;
-    height: 1.65rem;
+    height: 2rem;
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-aqua);
-    background: var(--color-white);
-    border-radius: 0.5rem;
-    font-size: 0.58rem;
-    font-weight: 800;
-    line-height: 1;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.14));
+}
+.success-modal [hidden] {
+    display: none !important;
 }
 .support-widget[data-obscured] {
     visibility: hidden;

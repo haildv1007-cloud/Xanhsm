@@ -166,14 +166,12 @@ function currentRelativeUrl() {
 function configureSuccessZaloLink(cooperationType = '') {
     if (!successModal) return;
     const zaloLink = successModal.querySelector('[data-join-zalo-group]');
-    const fallback = successModal.querySelector('[data-success-fallback]');
     if (zaloLink) {
         const selectedUrl = cooperationType === 'platform'
             ? zaloLink.dataset.platformUrl
             : zaloLink.dataset.defaultUrl;
         zaloLink.hidden = !selectedUrl;
         if (selectedUrl) zaloLink.href = selectedUrl;
-        if (fallback) fallback.hidden = Boolean(selectedUrl);
     }
 }
 
@@ -643,7 +641,7 @@ supportToggle?.addEventListener('click', () => {
 
 supportWidget?.querySelector('a[href^="tel:"]')?.addEventListener('click', () => trackEvent('click_call'));
 supportWidget?.querySelector('a[target="_blank"]')?.addEventListener('click', () => trackEvent('click_zalo'));
-document.querySelector('[data-join-zalo-group]')?.addEventListener('click', () => trackEvent('join_zalo_group'));
+document.querySelector('[data-join-zalo-group]')?.addEventListener('click', () => trackEvent('connect_zalo'));
 
 const carousel = document.querySelector('[data-carousel]');
 const track = carousel?.querySelector('[data-carousel-track]');

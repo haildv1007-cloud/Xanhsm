@@ -20,7 +20,7 @@ Backend form và hàng đợi Telegram đã được triển khai. Form chỉ ho
 
 Đặt `SUPPORT_BUBBLE_ENABLED=false` trong `.env` nếu muốn tắt bong bóng hỗ trợ mà không sửa file code trên hosting.
 
-Đặt `SUCCESS_ZALO_GROUP_URL` bằng liên kết HTTPS của tài khoản/nhóm Đăng ký Xanh SM để nhận hồ sơ RTO và Chạy xe công ty. Đặt `SUCCESS_ZALO_PLATFORM_URL` bằng liên kết HTTPS của Long Đky Xanh SM để nhận hồ sơ Platform. Popup đăng ký thành công hiển thị nút “Nhận tư vấn & hướng dẫn nhanh” và chọn đúng liên kết theo hình thức vừa gửi; khi liên kết tương ứng để trống, popup dùng nút đóng thông thường và không chuyển nhầm người nhận.
+Đặt `SUCCESS_ZALO_GROUP_URL` bằng liên kết HTTPS của tài khoản Đăng ký Xanh SM để nhận hồ sơ RTO và Chạy xe công ty. Đặt `SUCCESS_ZALO_PLATFORM_URL` bằng liên kết HTTPS của Long Đky Xanh SM để nhận hồ sơ Platform. Popup đăng ký thành công hiển thị nút “Kết nối Zalo & nhận hướng dẫn nhanh” và chọn đúng tài khoản theo hình thức vừa gửi; khi liên kết tương ứng để trống, CTA Zalo được ẩn và không chuyển nhầm người nhận.
 
 Sau khi lưu một hồ sơ mới, website mở popup xác nhận và đặt URL `/dang-ky-thanh-cong` bằng History API để cấu hình chuyển đổi mà không chuyển trang. Đóng popup khôi phục URL nguồn. Đường dẫn thành công được đặt `noindex` và không xuất hiện trong sitemap.
 
