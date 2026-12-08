@@ -12,7 +12,7 @@ return [
         'zalo_url' => '',
     ],
     'features' => [
-        'support_bubble' => true,
+        'support_bubble' => filter_var((string) env('SUPPORT_BUBBLE_ENABLED', 'true'), FILTER_VALIDATE_BOOLEAN),
         'countdown' => true,
         'countdown_seconds' => 28800,
         'countdown_mode' => 'session_preview',

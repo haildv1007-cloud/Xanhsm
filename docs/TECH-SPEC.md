@@ -65,11 +65,13 @@ TELEGRAM_ENABLED=true
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 GTM_ID=
+SUPPORT_BUBBLE_ENABLED=true
 SUCCESS_ZALO_GROUP_URL=
 SUCCESS_ZALO_PLATFORM_URL=
 ```
 
 - `.env.example` chỉ có tên biến/giá trị mẫu không nhạy cảm. `.env` thật không vào Git và không bị ghi đè khi deploy.
+- `SUPPORT_BUBBLE_ENABLED` điều khiển bong bóng hỗ trợ theo môi trường; dùng `false` trên hosting khi cần tắt, không sửa trực tiếp `config/site.php`.
 - `config/site.php`: hotline, Zalo URL, bật/tắt support bubble, countdown, thời lượng, thiết lập giao diện chung.
 - `config/forms.php`: nhãn trường, required/optional, danh sách khu vực, phương tiện, loại hình và tổ hợp hợp lệ.
 - `content/*.php`: tiêu đề, hero, lợi ích, giấy tờ, quy trình, chia sẻ, FAQ và SEO từng trang; nội dung dài không nhét vào `.env`.
