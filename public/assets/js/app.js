@@ -163,13 +163,28 @@ function currentRelativeUrl() {
     return `${window.location.pathname}${window.location.search}${window.location.hash}`;
 }
 
-function showSuccessDialog(result, opener) {
+function configureSuccessZaloLink(cooperationType = '') {
+    if (!successModal) return;
+    const zaloLink = successModal.querySelector('[data-join-zalo-group]');
+    const fallback = successModal.querySelector('[data-success-fallback]');
+    if (zaloLink) {
+        const selectedUrl = cooperationType === 'platform'
+            ? zaloLink.dataset.platformUrl
+            : zaloLink.dataset.defaultUrl;
+        zaloLink.hidden = !selectedUrl;
+        if (selectedUrl) zaloLink.href = selectedUrl;
+        if (fallback) fallback.hidden = Boolean(selectedUrl);
+    }
+}
+
+function showSuccessDialog(result, opener, cooperationType = '') {
     if (!successModal) return;
     const reference = successModal.querySelector('[data-success-reference]');
     if (reference) {
         reference.textContent = result.reference ? `Mã hồ sơ: ${result.reference}` : '';
         reference.hidden = !result.reference;
     }
+    configureSuccessZaloLink(cooperationType);
     successReturnUrl = currentRelativeUrl();
     if (result.duplicate !== true && window.location.pathname !== successPath) {
         history.pushState({ registrationSuccess: true, returnUrl: successReturnUrl }, '', successPath);
@@ -422,7 +437,11 @@ registrationForms.forEach((form) => {
                 if (token) token.value = nextToken;
             });
             syncRegistrationForms(form);
-            showSuccessDialog(result, submit);
+            showSuccessDialog(
+                result,
+                submit,
+                form.elements.namedItem('cooperation_type')?.value || '',
+            );
         } catch (error) {
             status.textContent = error instanceof Error ? error.message : 'Không thể gửi thông tin lúc này. Vui lòng thử lại.';
             status.dataset.state = 'error';
@@ -437,6 +456,7 @@ registrationForms.forEach((form) => {
 
 if (successModal?.hasAttribute('data-auto-open')) {
     successReturnUrl = '/';
+    configureSuccessZaloLink();
     window.requestAnimationFrame(() => openDialog(successModal, document.body));
 }
 

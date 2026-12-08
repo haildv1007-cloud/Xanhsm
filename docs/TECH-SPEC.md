@@ -66,6 +66,7 @@ TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 GTM_ID=
 SUCCESS_ZALO_GROUP_URL=
+SUCCESS_ZALO_PLATFORM_URL=
 ```
 
 - `.env.example` chỉ có tên biến/giá trị mẫu không nhạy cảm. `.env` thật không vào Git và không bị ghi đè khi deploy.
@@ -355,3 +356,8 @@ Chỉ đổi thành “Hoàn tất” khi đáp ứng đầu ra và điều ki�
 
 - Popup thành công mời tài xế tham gia nhóm Zalo để xem quy trình, giấy tờ cần chuẩn bị và nhận hướng dẫn nhanh. CTA có icon Zalo, mở tab mới an toàn và phát event `join_zalo_group` không chứa dữ liệu cá nhân.
 - URL nhóm lấy từ `SUCCESS_ZALO_GROUP_URL` trong `.env`. Chỉ URL HTTPS hợp lệ mới được xuất ra HTML; khi chưa cấu hình, popup giữ nút đóng “Đã hiểu”.
+
+### Phân tuyến Zalo theo hình thức — 08/12/2026
+
+- Sau khi lưu hồ sơ thành công, frontend dùng `cooperation_type` vừa submit để chọn liên kết CTA: `platform` mở `SUCCESS_ZALO_PLATFORM_URL` (Long Đky Xanh SM); `rto` và `company` mở `SUCCESS_ZALO_GROUP_URL` (Đăng ký Xanh SM).
+- Mỗi liên kết được kiểm tra HTTPS độc lập. Nếu thiếu liên kết đúng với hình thức đã chọn, popup hiện “Đã hiểu” thay vì chuyển hồ sơ sang người nhận khác.
