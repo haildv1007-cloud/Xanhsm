@@ -175,12 +175,15 @@ function configureSuccessZaloLink(cooperationType = '') {
     }
 }
 
-function showSuccessDialog(result, opener, cooperationType = '') {
+function showSuccessDialog(result, opener, cooperationType = '', contactPhone = '') {
     if (!successModal) return;
     const reference = successModal.querySelector('[data-success-reference]');
     if (reference) {
-        reference.textContent = result.reference ? `Mã hồ sơ: ${result.reference}` : '';
-        reference.hidden = !result.reference;
+        const displayPhone = String(contactPhone).replace(/[^+0-9]/g, '');
+        reference.textContent = displayPhone
+            ? `Mã hồ sơ: XS-${displayPhone}`
+            : (result.reference ? `Mã hồ sơ: ${result.reference}` : '');
+        reference.hidden = !reference.textContent;
     }
     configureSuccessZaloLink(cooperationType);
     successReturnUrl = currentRelativeUrl();
@@ -439,6 +442,7 @@ registrationForms.forEach((form) => {
                 result,
                 submit,
                 form.elements.namedItem('cooperation_type')?.value || '',
+                form.elements.namedItem('phone')?.value || '',
             );
         } catch (error) {
             status.textContent = error instanceof Error ? error.message : 'Không thể gửi thông tin lúc này. Vui lòng thử lại.';

@@ -363,3 +363,4 @@ Chỉ đổi thành “Hoàn tất” khi đáp ứng đầu ra và điều ki�
 
 - Sau khi lưu hồ sơ thành công, frontend dùng `cooperation_type` vừa submit để chọn liên kết CTA: `platform` mở `SUCCESS_ZALO_PLATFORM_URL` (Long Đky Xanh SM); `rto` và `company` mở `SUCCESS_ZALO_GROUP_URL` (Đăng ký Xanh SM).
 - Mỗi liên kết được kiểm tra HTTPS độc lập. Nếu thiếu liên kết đúng với hình thức đã chọn, CTA Zalo được ẩn thay vì chuyển hồ sơ sang người nhận khác; người dùng vẫn đóng popup bằng nút ×.
+- Mã hiển thị trên popup dùng dạng `XS-SỐ_ĐIỆN_THOẠI` lấy trực tiếp từ form vừa gửi và không đưa vào URL/dataLayer. `public_id` ngẫu nhiên trong database và API vẫn giữ nguyên để một số điện thoại có thể có nhiều lần đăng ký mà không vi phạm khóa duy nhất.
